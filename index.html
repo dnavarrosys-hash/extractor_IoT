@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración de Extractores IoT</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Animación CRUD */
+    #loadingScreen {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #001f3f; /* Azul oscuro elegante */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      color: white;
+      font-size: 3rem;
+      font-weight: bold;
+      animation: fadeOut 1s ease 2s forwards;
+    }
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+    .card {
+      transition: transform 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Pantalla de carga -->
+  <div id="loadingScreen">Extractor de aire IoT</div>
+
+  <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#1a1a1a;">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">IoT Admin</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active fw-bold" href="index.html">Administración</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="index-control.html">Control</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="index-monitor.html">Monitoreo</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+  <!-- Contenido principal -->
+  <main class="container my-4 flex-grow-1">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="text-primary">Panel de Dispositivos IoT</h2>
+      <button id="addDeviceBtn" class="btn btn-success btn-lg shadow" data-bs-toggle="modal" data-bs-target="#addDeviceModal">Agregar dispositivo</button>
+    </div>
+    
+    <!-- Lista de dispositivos -->
+    <div id="device-list" class="row">
+      <!-- Render desde app.js -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light text-center py-3 mt-auto">
+    © 2025 Dispositivos IoT | Desarrollado por Daniela Navarro
+  </footer>
+
+  <!-- MODAL: Agregar dispositivo -->
+  <div class="modal fade" id="addDeviceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="addDeviceForm">
+          <div class="modal-header">
+            <h5 class="modal-title">Agregar Dispositivo</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-control" name="name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Descripción</label>
+              <textarea class="form-control" name="descripcion" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Dirección IP</label>
+              <input type="text" class="form-control" name="ip" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Estado</label>
+              <input type="text" class="form-control" value="Apagado" disabled>
+              <small class="text-muted">El estado siempre inicia en apagado</small>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Editar dispositivo -->
+  <div class="modal fade" id="editDeviceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="editDeviceForm">
+          <div class="modal-header">
+            <h5 class="modal-title">Editar Dispositivo</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" name="id">
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-control" name="name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Descripción</label>
+              <textarea class="form-control" name="descripcion" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Dirección IP</label>
+              <input type="text" class="form-control" name="ip" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Estado</label>
+              <input type="text" class="form-control" value="Apagado" disabled>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-warning">Actualizar</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Ver dispositivo -->
+  <div class="modal fade" id="viewDeviceModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Detalles del Dispositivo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="viewDeviceContent">
+          <!-- Aquí se insertan los detalles desde app.js -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- App JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>

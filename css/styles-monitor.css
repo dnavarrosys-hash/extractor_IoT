@@ -1,0 +1,52 @@
+/* styles-monitor.css */
+
+/* Tarjetas */
+.device-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Imagen de estado */
+.device-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Etiquetas de status */
+.status-text {
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.status-on {
+  background-color: #198754; /* Bootstrap green */
+  color: #fff;
+}
+
+.status-off {
+  background-color: #6c757d; /* Bootstrap gray */
+  color: #fff;
+}
+
+/* Humo detectado */
+.humo-true {
+  background-color: #fd7e14; /* naranja */
+  color: #fff;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.humo-false {
+  background-color: #198754; /* verde */
+  color: #fff;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}

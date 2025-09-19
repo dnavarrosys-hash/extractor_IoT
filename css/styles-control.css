@@ -1,0 +1,114 @@
+body {
+  background: #f8f9fa;
+}
+
+.navbar {
+  background-color: #1a1a1a;
+}
+
+.navbar-brand, .nav-link {
+  color: #fff !important;
+}
+
+.device-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.device-card:hover {
+  transform: translateY(-5px);
+}
+
+.status.on {
+  color: green;
+  font-weight: bold;
+}
+
+.status.off {
+  color: red;
+  font-weight: bold;
+}
+
+.humo-true {
+  color: orange;
+  font-weight: bold;
+}
+
+.humo-false {
+  color: green;
+  font-weight: bold;
+}
+
+/* Switch estilo moderno */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #28a745;
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+footer {
+  background-color: #1a1a1a;
+  color: white;
+  padding: 15px;
+  margin-top: 40px;
+  text-align: center;
+}
+
+
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #ff4d4d;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Control de Dispositivos IoT</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Animate.css (opcional, si lo usas) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+    body {
+      background: #f8f9fa;
+    }
+
+    /* Navbar */
+    .navbar { background-color: #1a1a1a; }
+    .navbar .navbar-brand, .navbar .nav-link { color: #fff !important; }
+
+    /* Card de dispositivo */
+    .device-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+      padding: 18px;
+      margin-bottom: 16px;
+      transition: transform 0.18s ease-in-out;
+    }
+    .device-card:hover { transform: translateY(-6px); }
+
+    /* Status: En funcionamiento => verde, Apagado => rojo */
+    .status.on {
+      color: #198754; /* verde bootstrap */
+      font-weight: 700;
+    }
+    .status.off {
+      color: #dc3545; /* rojo bootstrap */
+      font-weight: 700;
+    }
+
+    /* Switch estilo moderno (igual que lo tenías) */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+      box-shadow: inset 0 0 2px rgba(0,0,0,0.15);
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    input:checked + .slider {
+      background-color: #28a745; /* verde cuando está ON */
+    }
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    footer {
+      background-color: #1a1a1a;
+      color: white;
+      padding: 14px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    /* Responsive: reducir padding en pantallas pequeñas */
+    @media (max-width: 576px) {
+      .device-card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar (mejorado) -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">IoT Control</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Administración</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active fw-bold" href="index-control.html">Control</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index-monitor.html">Monitoreo</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Encabezado -->
+  <header class="text-center my-5 animate__animated animate__fadeInDown">
+    <h1 class="fw-bold">Panel de Control IoT</h1>
+    <p class="text-muted">Administra y controla tus dispositivos en tiempo real</p>
+  </header>
+
+  <!-- Dispositivos -->
+  <main class="container my-4">
+    <div class="row" id="devicesContainer">
+      <!-- Aquí se cargan las tarjetas de dispositivos (tu js las inserta aquí) -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; © 2025 Dispositivos IoT | Desarrollado por Daniela Navarro</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script de Control (mantén la ruta que usas; en tu repo era js/app-control.js) -->
+  <script src="js/app-control.js"></script>
+</body>
+</html>

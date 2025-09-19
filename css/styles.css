@@ -1,0 +1,23 @@
+/* Loader animado */
+.animate-fade {
+  animation: fade 1.5s infinite alternate;
+}
+@keyframes fade {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* Cards más elegantes */
+.card {
+  border-radius: 15px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* Botones principales */
+.btn-success {
+  border-radius: 50px;
+}
